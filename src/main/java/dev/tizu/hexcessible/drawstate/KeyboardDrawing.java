@@ -87,7 +87,7 @@ public final class KeyboardDrawing extends DrawState {
         }
 
         var mutated = castref.findClosestAvailable(origin,
-                new HexPattern(originDir, sig));
+                new HexPattern(originDir, Utils.toSignature(sig)));
         if (mutated == null) {
             start = null;
             startDir = null;
@@ -98,9 +98,9 @@ public final class KeyboardDrawing extends DrawState {
         start = mutated.coord();
         startDir = mutated.startDir();
 
-        var pat = new HexPattern(startDir, sig);
+        var pat = new HexPattern(startDir, Utils.toSignature(sig));
         end = Utils.finalPos(start, pat);
-        endDir = pat.finalDir();
+        endDir = Utils.finalDir(pat);
     }
 
     @Override
@@ -164,7 +164,7 @@ public final class KeyboardDrawing extends DrawState {
         recalculateNewAll();
         if (start == null)
             return;
-        castref.execute(new HexPattern(startDir, sig), start);
+        castref.execute(new HexPattern(startDir, Utils.toSignature(sig)), start);
         requestExit();
     }
 
@@ -217,7 +217,7 @@ public final class KeyboardDrawing extends DrawState {
         if (start == null || startDir == null)
             return;
         var mat = ctx.pose().last().pose();
-        var pat = new HexPattern(startDir, sig);
+        var pat = new HexPattern(startDir, Utils.toSignature(sig));
         var duplicates = RenderLib.findDupIndices(pat.positions());
 
         var points = new ArrayList<Vec2>();
@@ -254,7 +254,7 @@ public final class KeyboardDrawing extends DrawState {
     private boolean canGo(@Nullable HexAngle angle) {
         if (angle == null || startDir == null)
             return false;
-        var pat = new HexPattern(this.startDir, new ArrayList<>(sig));
+        var pat = new HexPattern(this.startDir, Utils.toSignature(sig));
         return castref.isValidPatternAddition(pat, angle);
     }
 

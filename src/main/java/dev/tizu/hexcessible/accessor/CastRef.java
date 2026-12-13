@@ -70,12 +70,11 @@ public class CastRef {
     }
 
     public boolean isValidPatternAddition(HexPattern pat, HexDir next) {
-        return new HexPattern(pat.getStartDir(), pat.getAngles())
-                .tryAppendDir(next);
+        return Utils.tryAppendDir(pat, next);
     }
 
     public boolean isValidPatternAddition(HexPattern pat, HexAngle next) {
-        return isValidPatternAddition(pat, pat.finalDir().rotatedBy(next));
+        return isValidPatternAddition(pat, Utils.finalDir(pat).rotatedBy(next));
     }
 
     public boolean isVisible(HexCoord coord) {
@@ -106,7 +105,7 @@ public class CastRef {
         queue.add(start);
         visited.add(start);
 
-        var dirs = Utils.hexDirs(pat.getStartDir());
+        var dirs = Utils.hexDirs(pat.getOrientation());
         while (!queue.isEmpty()) {
             HexCoord current = queue.poll();
             for (HexDir startDir : dirs)
@@ -134,7 +133,7 @@ public class CastRef {
         if (isUsed(current))
             return false;
 
-        for (HexAngle angle : pat.getAngles()) {
+        for (HexAngle angle : pat.getSignature()) {
             dir = dir.rotatedBy(angle);
             current = current.plus(dir);
             if (isUsed(current))

@@ -7,6 +7,7 @@ import at.petrak.hexcasting.api.casting.math.HexAngle;
 import at.petrak.hexcasting.api.casting.math.HexCoord;
 import at.petrak.hexcasting.api.casting.math.HexDir;
 import at.petrak.hexcasting.api.casting.math.HexPattern;
+import at.petrak.hexcasting.api.casting.math.HexSignature;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.level.storage.LevelResource;
 
@@ -39,20 +40,53 @@ public class Utils {
         return qi == q.length() ? score : 0;
     }
 
-    public static boolean isValidPattern(List<HexAngle> angles) {
-        var pat = new HexPattern(HexDir.EAST, new ArrayList<>());
-        for (var angle : angles) {
-            var dir = pat.finalDir();
-            if (!pat.tryAppendDir(dir.rotatedBy(angle)))
-                return false;
+    public static List<HexAngle> getAngles(HexPattern pat) {
+        List<HexAngle> out = new ArrayList<>();
+        for (HexAngle a : pat.getSignature()) out.add(a);
+        return out;
+    }
+
+    public static HexSignature toSignature(List<HexAngle> angles) {
+        HexSignature.Builder b = new HexSignature.Builder(false);
+        for (HexAngle a : angles) b.addAngle(a);
+        return b.build();
+    }
+
+    public static HexDir finalDir(HexPattern pat) {
+        HexDir dir = pat.getOrientation();
+        for (HexAngle a : pat.getSignature()) dir = dir.rotatedBy(a);
+        return dir;
+    }
+
+    public static boolean tryAppendDir(HexPattern pat, HexDir next) {
+        try {
+            HexSignature.Builder b = new HexSignature.Builder(true);
+            HexDir dir = pat.getOrientation();
+            for (HexAngle a : pat.getSignature()) {
+                b.addAngle(a);
+                dir = dir.rotatedBy(a);
+            }
+            b.addAngle(next.angleFrom(dir));
+            return true;
+        } catch (IllegalStateException e) {
+            return false;
         }
-        return true;
+    }
+
+    public static boolean isValidPattern(List<HexAngle> angles) {
+        try {
+            HexSignature.Builder b = new HexSignature.Builder(true);
+            for (var angle : angles) b.addAngle(angle);
+            return true;
+        } catch (IllegalStateException e) {
+            return false;
+        }
     }
 
     public static HexCoord finalPos(HexCoord start, HexPattern pattern) {
-        var dir = pattern.getStartDir();
+        var dir = pattern.getOrientation();
         start = start.plus(dir);
-        for (var angle : pattern.getAngles()) {
+        for (var angle : pattern.getSignature()) {
             dir = dir.rotatedBy(angle);
             start = start.plus(dir);
         }

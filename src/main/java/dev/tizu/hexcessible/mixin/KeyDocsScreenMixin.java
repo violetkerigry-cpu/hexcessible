@@ -20,6 +20,7 @@ import dev.tizu.hexcessible.drawstate.Idling;
 import dev.tizu.hexcessible.drawstate.KeyboardDrawing;
 import dev.tizu.hexcessible.drawstate.MouseDrawing;
 import dev.tizu.hexcessible.entries.BookEntries;
+import dev.tizu.hexcessible.Utils;
 import dev.tizu.hexcessible.entries.PatternEntries;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -72,7 +73,7 @@ public class KeyDocsScreenMixin {
     boolean openHexbookEntry(HexPattern pat, int keycode, int modifiers) {
         if (pat == null)
             return false;
-        var ptrn = PatternEntries.INSTANCE.getFromSig(pat.getAngles());
+        var ptrn = PatternEntries.INSTANCE.getFromSig(Utils.getAngles(pat));
         if (ptrn == null)
             return false;
         var entry = BookEntries.INSTANCE.getBookEntryFor(ptrn.id());

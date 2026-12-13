@@ -48,8 +48,8 @@ public class PatternEntries {
 
             var name = Component.translatable(HexAPI.instance().getActionI18nKey(key)).getString();
             Supplier<Boolean> checkLock = () -> BookEntries.INSTANCE.isLocked(id.toString());
-            var dir = item.prototype().getStartDir();
-            var sig = List.of(item.prototype().getAngles());
+            var dir = item.prototype().getOrientation();
+            var sig = List.of(Utils.getAngles(item.prototype()));
             var impls = BookEntries.INSTANCE.get(id);
 
             var isPerWorld = IXplatAbstractions.INSTANCE.getActionRegistry()

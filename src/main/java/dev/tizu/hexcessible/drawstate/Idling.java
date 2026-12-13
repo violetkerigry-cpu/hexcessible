@@ -11,6 +11,7 @@ import org.lwjgl.glfw.GLFW;
 import at.petrak.hexcasting.api.casting.math.HexPattern;
 import dev.tizu.hexcessible.Hexcessible;
 import dev.tizu.hexcessible.Utils;
+import dev.tizu.hexcessible.Utils;
 import dev.tizu.hexcessible.accessor.CastRef;
 import dev.tizu.hexcessible.entries.PatternEntries;
 import net.minecraft.world.phys.Vec2;
@@ -60,9 +61,9 @@ public final class Idling extends DrawState {
         } else if (hovered != hoveredOver) {
             hoveredOverStart = System.currentTimeMillis();
             hoveredOver = hovered;
-            hoveredOverEntry = PatternEntries.INSTANCE.getFromSig(hovered.getAngles());
+            hoveredOverEntry = PatternEntries.INSTANCE.getFromSig(Utils.getAngles(hovered));
         } else if (hoveredOverStart + 500 < System.currentTimeMillis()) {
-            KeyboardDrawing.render(ctx, mx, my, hovered.getAngles(), false,
+            KeyboardDrawing.render(ctx, mx, my, Utils.getAngles(hovered), false,
                     Hexcessible.cfg().idle.tooltip, 0);
         }
     }

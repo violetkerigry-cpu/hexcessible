@@ -36,7 +36,7 @@ public class GuiSpellcastingMixin {
 
             HexPattern pat = accessor.getPatternAt((int) mouseX, (int) mouseY);
             if (pat != null) {
-                String sigStr = Utils.angle(pat.getAngles());
+                String sigStr = pat.getSignature().toAnglesString();
                 String resultToCopy = "_" + sigStr;
 
                 long window = Minecraft.getInstance().getWindow().getWindow();
